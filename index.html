@@ -27,6 +27,7 @@
             --line: rgba(148, 163, 184, 0.18);
             --text: #f1f5f9;
             --muted: #94a3b8;
+            --safe-t: env(safe-area-inset-top, 0px);
             --safe-b: env(safe-area-inset-bottom, 0px);
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -46,12 +47,12 @@
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
         .app-shell {
-            width: min(100%, 1140px);
+            width: min(100%, 1120px);
             margin: 0 auto;
-            padding: 12px 14px calc(24px + var(--safe-b));
+            padding: max(10px, var(--safe-t)) 12px calc(20px + var(--safe-b));
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
         }
         @media (min-width: 820px) {
             .app-shell {
@@ -64,21 +65,22 @@
             .app-header { grid-column: 1 / -1; }
         }
 
-        /* Camera Box */
+        /* Camera Box — proporsional di HP agar kontrol bawah langsung terlihat */
         .cam-box {
             position: relative;
             width: 100%;
-            aspect-ratio: 4 / 4.2;
-            max-height: 54dvh;
+            height: 43dvh;
+            min-height: 255px;
+            max-height: 360px;
             background: #020617;
-            border-radius: 26px;
+            border-radius: 22px;
             border: 1px solid rgba(125, 211, 252, 0.28);
             overflow: hidden;
             isolation: isolate;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
         }
         @media (min-width: 820px) {
-            .cam-box { aspect-ratio: 3 / 4; max-height: calc(100dvh - 140px); min-height: 480px; }
+            .cam-box { height: auto; aspect-ratio: 3 / 4; max-height: calc(100dvh - 140px); min-height: 480px; border-radius: 26px; }
         }
         video, canvas#overlay {
             position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -88,25 +90,29 @@
         #flash-overlay { position: fixed; inset: 0; background: #fff; opacity: 0; z-index: 999; pointer-events: none; transition: opacity 0.15s ease-out; }
 
         .scan-line {
-            width: 100%; height: 3px;
+            width: 100%; height: 2.5px;
             background: linear-gradient(90deg, transparent, #38bdf8, transparent);
-            box-shadow: 0 0 12px #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
             animation: scan 2.2s infinite linear;
             opacity: 0;
         }
         .status-search .scan-line { opacity: 1; }
-        @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(180px); } }
+        @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(150px); } }
 
         /* Control Card */
         .control-card {
-            background: linear-gradient(180deg, rgba(17, 28, 46, 0.96), rgba(12, 21, 36, 0.98));
+            background: linear-gradient(180deg, rgba(17, 28, 46, 0.97), rgba(12, 21, 36, 0.99));
             border: 1px solid var(--line);
-            border-radius: 26px;
-            padding: 16px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            border-radius: 22px;
+            padding: 13px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
             display: flex;
             flex-direction: column;
-            gap: 13px;
+            gap: 10px;
+            min-width: 0;
+        }
+        @media (min-width: 820px) {
+            .control-card { padding: 18px; border-radius: 26px; gap: 13px; }
         }
 
         .glass-select {
@@ -114,23 +120,24 @@
             background: #0b1423;
             border: 1px solid rgba(148, 163, 184, 0.28);
             color: #f1f5f9;
-            border-radius: 14px;
-            padding: 12px 36px 12px 38px;
+            border-radius: 13px;
+            padding: 11px 34px 11px 36px;
             font-size: 13px;
             font-weight: 700;
             appearance: none;
             outline: none;
         }
         .glass-select:focus { border-color: #38bdf8; }
-        .glass-select:disabled { opacity: 0.7; cursor: not-allowed; }
+        .glass-select:disabled { opacity: 0.72; cursor: not-allowed; }
 
         /* SweetAlert Dark Theme */
         div:where(.swal2-container) .swal2-popup {
-            border-radius: 24px !important;
+            border-radius: 22px !important;
             border: 1px solid var(--line) !important;
             background: #111c2e !important;
             color: #f1f5f9 !important;
             font-family: 'Plus Jakarta Sans', sans-serif !important;
+            width: min(92vw, 420px) !important;
         }
         div:where(.swal2-container) .swal2-title,
         div:where(.swal2-container) .swal2-html-container { color: #f1f5f9 !important; }
@@ -140,77 +147,74 @@
     <div id="flash-overlay"></div>
 
     <div class="app-shell">
-        <!-- HEADER -->
-        <header class="app-header flex items-center justify-between gap-3 py-1 border-b border-slate-800/80 pb-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-                    <i class="fas fa-fingerprint text-white text-xl"></i>
+        <!-- HEADER COMPACT ANTI-OVERFLOW -->
+        <header class="app-header flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
+                    <i class="fas fa-fingerprint text-white text-base sm:text-xl"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">Si-Amoy</h1>
-                        <span id="live-clock" class="text-[11px] font-extrabold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2 py-0.5 rounded-lg tabular-nums">--:--</span>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-xl font-black tracking-tight text-white leading-none whitespace-nowrap">Si-Amoy</h1>
+                        <span id="live-clock" class="text-[10px] font-extrabold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-1.5 py-0.5 rounded-md tabular-nums whitespace-nowrap">--:--</span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                        <span id="geo-badge" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2 py-0.5 rounded-full">
+                    <div class="mt-1">
+                        <span id="geo-badge" class="inline-flex items-center gap-1 text-[9.5px] font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2 py-0.5 rounded-full whitespace-nowrap">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Mencari GPS...
                         </span>
                     </div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="refreshMasterFaces()" title="Perbarui data wajah staf baru" class="h-10 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
-                    <i class="fas fa-sync-alt text-sky-400" id="sync-icon"></i>
-                    <span class="hidden sm:inline">Perbarui Data</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="refreshMasterFaces()" title="Perbarui data wajah" aria-label="Perbarui data wajah" class="w-9 h-9 sm:w-auto sm:px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    <i class="fas fa-sync-alt text-sky-400 text-xs" id="sync-icon"></i>
+                    <span class="hidden sm:inline">Perbarui</span>
                 </button>
-                <a href="./register.html" class="h-10 px-3.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition">
-                    <i class="fas fa-user-plus"></i>
+                <a href="./register.html" class="h-9 px-2.5 sm:px-3.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-[11px] sm:text-xs font-black flex items-center gap-1 shadow-md shadow-amber-500/20 active:scale-95 transition whitespace-nowrap">
+                    <i class="fas fa-user-plus text-[11px]"></i>
                     <span>Daftar Baru</span>
                 </a>
             </div>
         </header>
 
         <!-- CAMERA STAGE -->
-        <section class="camera-stage">
+        <section class="camera-stage min-w-0">
             <div class="cam-box">
                 <video id="video" autoplay muted playsinline></video>
                 <canvas id="overlay"></canvas>
 
-                <!-- Bounding Box HUD -->
-                <div id="hud-scanner" class="absolute border-2 border-dashed border-white/40 rounded-3xl z-20 flex flex-col justify-between p-2 transition-all duration-100 ease-out status-search" style="left: 20%; top: 18%; width: 60%; height: 64%;">
-                    <div class="flex justify-between w-full p-1 opacity-60">
-                        <i class="fas fa-expand text-white text-xs"></i>
-                        <i class="fas fa-compress text-white text-xs"></i>
-                    </div>
-                    <div class="scan-line"></div>
-                    <div class="text-center pb-1">
-                        <span id="hud-percent" class="hidden text-[10px] font-black text-white bg-black/70 px-2.5 py-1 rounded-md tracking-wider">0%</span>
-                    </div>
-                </div>
-
-                <!-- Head Movement Liveness Card -->
-                <div id="liveness-overlay" class="hidden absolute inset-x-3 bottom-16 z-30 flex-col items-center pointer-events-none">
-                    <div class="w-full max-w-sm rounded-2xl border border-sky-300/30 bg-slate-950/90 backdrop-blur-xl shadow-2xl p-3.5">
-                        <div class="flex items-center gap-3">
-                            <div id="head-progress-icon" class="w-10 h-10 rounded-full border-2 border-sky-300/60 bg-sky-400/10 flex items-center justify-center text-sky-200 shrink-0">
-                                <span class="text-xl font-black">◎</span>
+                <!-- TOP-DOCKED LIVENESS HUD (Tidak menutupi wajah & tidak terpotong di tepi layar) -->
+                <div id="liveness-overlay" class="hidden absolute top-2.5 inset-x-2.5 z-30 flex-col pointer-events-none">
+                    <div class="w-full rounded-2xl border border-sky-300/35 bg-slate-950/90 backdrop-blur-md shadow-xl p-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="head-progress-icon" class="w-8 h-8 rounded-full border border-sky-300/60 bg-sky-400/15 flex items-center justify-center text-sky-200 shrink-0">
+                                <span class="text-base font-black">◎</span>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p id="head-progress-title" class="text-xs font-extrabold text-white">Verifikasi gerakan kepala</p>
-                                <p id="head-progress-copy" class="text-[11px] text-slate-300 mt-0.5">Hadapkan wajah lurus ke kamera sebentar.</p>
+                                <p id="head-progress-title" class="text-[11px] font-extrabold text-white truncate">Verifikasi gerakan kepala</p>
+                                <p id="head-progress-copy" class="text-[10px] text-slate-300 truncate">Hadapkan wajah lurus sebentar.</p>
                             </div>
-                            <strong id="head-progress-value" class="text-sm text-sky-300 tabular-nums">0%</strong>
+                            <strong id="head-progress-value" class="text-xs font-black text-sky-300 tabular-nums shrink-0 pl-1">0%</strong>
                         </div>
-                        <div class="mt-2.5 h-2 rounded-full overflow-hidden bg-white/10">
+                        <div class="mt-2 h-1.5 rounded-full overflow-hidden bg-white/10">
                             <div id="head-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-200" style="width:0%"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Bottom Instruction Pill -->
-                <div class="absolute bottom-3.5 inset-x-3 z-40 flex justify-center pointer-events-none">
-                    <div id="cam-instruction" class="bg-slate-950/85 backdrop-blur-md border border-sky-300/30 px-4 py-2 rounded-full text-slate-100 text-[11px] font-extrabold tracking-wide shadow-lg flex items-center gap-2 text-center">
+                <!-- Bounding Box HUD -->
+                <div id="hud-scanner" class="absolute border-2 border-dashed border-white/40 rounded-3xl z-20 flex flex-col justify-between p-1.5 transition-all duration-100 ease-out status-search" style="left: 22%; top: 18%; width: 56%; height: 64%;">
+                    <div class="text-center">
+                        <span id="hud-percent" class="hidden text-[9.5px] font-black text-white bg-black/75 px-2 py-0.5 rounded-md tracking-wider">0%</span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <div class="h-1"></div>
+                </div>
+
+                <!-- Bottom Instruction Pill (Otomatis sembunyi saat Liveness aktif) -->
+                <div id="cam-instruction-wrap" class="absolute bottom-2.5 inset-x-2.5 z-40 flex justify-center pointer-events-none">
+                    <div id="cam-instruction" class="bg-slate-950/85 backdrop-blur-md border border-sky-300/30 px-3.5 py-1.5 rounded-full text-slate-100 text-[10.5px] font-extrabold tracking-wide shadow-lg flex items-center gap-1.5 text-center max-w-full truncate">
                         <i class="fas fa-user-viewfinder text-sky-400"></i> ARAHKAN WAJAH KE BINGKAI
                     </div>
                 </div>
@@ -220,47 +224,47 @@
         <!-- CONTROL PANEL -->
         <section class="control-card">
             <!-- Staff Identity Card -->
-            <div class="flex items-center justify-between bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/70 gap-2">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div id="avatar-bg" class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shrink-0 text-lg">
+            <div class="flex items-center justify-between bg-slate-800/65 p-3 rounded-2xl border border-slate-700/70 gap-2 min-w-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="avatar-bg" class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shrink-0 text-base">
                         <span id="avatar-icon">👤</span>
                     </div>
                     <div class="min-w-0">
-                        <h2 id="ai-name" class="text-sm font-black text-slate-300 truncate">Menunggu Wajah...</h2>
-                        <p id="ai-role" class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate mt-0.5">Arahkan kamera ke wajah Anda</p>
+                        <h2 id="ai-name" class="text-[13px] sm:text-sm font-black text-slate-300 truncate">Menunggu Wajah...</h2>
+                        <p id="ai-role" class="text-[9.5px] font-bold text-slate-400 uppercase tracking-wider truncate mt-0.5">Arahkan kamera ke wajah Anda</p>
                     </div>
                 </div>
                 <div class="flex gap-1.5 shrink-0">
-                    <button id="btn-izin" type="button" onclick="ajukanIzin()" disabled class="px-3 py-2 rounded-xl border border-amber-500/40 text-amber-400 hover:bg-amber-500/15 disabled:opacity-25 font-black text-[10px] flex flex-col items-center min-w-[52px]">
+                    <button id="btn-izin" type="button" onclick="ajukanIzin()" disabled class="px-2.5 py-1.5 rounded-xl border border-amber-500/40 text-amber-400 hover:bg-amber-500/15 disabled:opacity-25 font-black text-[9.5px] flex flex-col items-center min-w-[48px]">
                         <i class="fas fa-file-medical mb-0.5 text-xs"></i> IZIN
                     </button>
-                    <button id="btn-tukar" type="button" onclick="ajukanTukarShift()" disabled class="px-3 py-2 rounded-xl border border-purple-500/40 text-purple-300 hover:bg-purple-500/15 disabled:opacity-25 font-black text-[10px] flex flex-col items-center min-w-[52px]">
+                    <button id="btn-tukar" type="button" onclick="ajukanTukarShift()" disabled class="px-2.5 py-1.5 rounded-xl border border-purple-500/40 text-purple-300 hover:bg-purple-500/15 disabled:opacity-25 font-black text-[9.5px] flex flex-col items-center min-w-[48px]">
                         <i class="fas fa-people-arrows mb-0.5 text-xs"></i> TUKAR
                     </button>
                 </div>
             </div>
 
-            <!-- Auto New Employee Prompt (Muncul otomatis jika wajah belum terdaftar) -->
-            <div id="new-employee-card" class="hidden rounded-2xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 to-orange-500/10 p-3.5 flex items-center justify-between gap-3">
+            <!-- Auto New Employee Prompt -->
+            <div id="new-employee-card" class="hidden rounded-2xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 to-orange-500/10 p-3 flex items-center justify-between gap-2.5">
                 <div class="min-w-0">
-                    <div class="text-xs font-black text-amber-300">Wajah Belum Terdaftar di Sistem</div>
-                    <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">Pegawai baru? Daftarkan wajah Anda terlebih dahulu agar bisa melakukan absensi.</p>
+                    <div class="text-xs font-black text-amber-300">Wajah Belum Terdaftar</div>
+                    <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">Pegawai baru? Daftarkan wajah terlebih dahulu.</p>
                 </div>
-                <a href="./register.html" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shrink-0 shadow">
+                <a href="./register.html" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shrink-0 shadow whitespace-nowrap">
                     Daftar →
                 </a>
             </div>
 
-            <!-- Today Status Banner (Muncul jika sudah masuk hari ini) -->
-            <div id="today-status-card" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200 flex items-center justify-between">
-                <span id="today-status-text" class="font-bold"></span>
-                <span class="text-[10px] font-black uppercase bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-300">Aktif</span>
+            <!-- Today Status Banner -->
+            <div id="today-status-card" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200 flex items-center justify-between gap-2">
+                <span id="today-status-text" class="font-bold truncate"></span>
+                <span class="text-[9px] font-black uppercase bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-300 shrink-0">Aktif</span>
             </div>
 
             <!-- Location Alert -->
-            <div id="dist-alert" class="hidden bg-rose-500/15 border border-rose-500/35 text-rose-300 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+            <div id="dist-alert" class="hidden bg-rose-500/15 border border-rose-500/35 text-rose-300 px-3 py-2 rounded-xl text-[11px] font-bold flex items-center gap-2">
                 <i class="fas fa-location-crosshairs animate-pulse shrink-0"></i>
-                <span id="dist-text">Mencari lokasi...</span>
+                <span id="dist-text" class="min-w-0">Mencari lokasi...</span>
             </div>
 
             <!-- Outlet Selector -->
@@ -274,7 +278,7 @@
 
             <!-- Shift Pills -->
             <div>
-                <div id="shift-container" class="flex flex-nowrap gap-2.5 overflow-x-auto pb-1 snap-x hide-scroll"></div>
+                <div id="shift-container" class="flex flex-nowrap gap-2 overflow-x-auto pb-0.5 snap-x hide-scroll"></div>
                 <input type="hidden" id="sel-shift" value="">
                 <input type="hidden" id="sel-shift-jamM" value="">
                 <input type="hidden" id="sel-shift-jamK" value="">
@@ -283,43 +287,37 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button id="btn-in" type="button" onclick="kirimAbsen('Masuk')" disabled class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white py-3.5 rounded-2xl font-black text-xs tracking-wider flex items-center justify-center gap-2 disabled:opacity-30 transition active:scale-95">
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                <button id="btn-in" type="button" onclick="kirimAbsen('Masuk')" disabled class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white py-3.5 rounded-xl font-black text-xs tracking-wider flex items-center justify-center gap-2 disabled:opacity-30 transition active:scale-95">
                     <i class="fas fa-right-to-bracket"></i> MASUK
                 </button>
-                <button id="btn-out" type="button" onclick="kirimAbsen('Pulang')" disabled class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white py-3.5 rounded-2xl font-black text-xs tracking-wider flex items-center justify-center gap-2 disabled:opacity-30 transition active:scale-95">
+                <button id="btn-out" type="button" onclick="kirimAbsen('Pulang')" disabled class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white py-3.5 rounded-xl font-black text-xs tracking-wider flex items-center justify-center gap-2 disabled:opacity-30 transition active:scale-95">
                     <i class="fas fa-right-from-bracket"></i> PULANG
                 </button>
             </div>
 
             <!-- Personal Monthly Recap -->
-            <section id="aimoy-monthly-recap" class="hidden rounded-2xl border border-sky-400/25 bg-slate-900/80 p-3.5" aria-live="polite">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
+            <section id="aimoy-monthly-recap" class="hidden rounded-2xl border border-sky-400/25 bg-slate-900/80 p-3" aria-live="polite">
+                <div class="flex items-center justify-between gap-2 mb-2">
                     <div>
                         <p class="text-[9px] font-black tracking-widest text-sky-300 uppercase">Rekap Absensi Pribadi</p>
                         <p id="aimoy-recap-period" class="text-xs font-bold text-white mt-0.5">Bulan ini</p>
                     </div>
                     <span class="text-[9px] rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 px-2 py-0.5 font-bold">TERVERIFIKASI</span>
                 </div>
-                <div class="grid grid-cols-4 gap-2 text-center">
-                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Hadir</p><p class="text-lg font-black text-white" id="aimoy-recap-hadir">—</p></div>
-                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">OFF</p><p class="text-lg font-black text-sky-300" id="aimoy-recap-off">—</p></div>
-                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Izin</p><p class="text-lg font-black text-amber-300" id="aimoy-recap-izin">—</p></div>
-                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Sakit</p><p class="text-lg font-black text-rose-300" id="aimoy-recap-sakit">—</p></div>
+                <div class="grid grid-cols-4 gap-1.5 text-center">
+                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Hadir</p><p class="text-base font-black text-white" id="aimoy-recap-hadir">—</p></div>
+                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">OFF</p><p class="text-base font-black text-sky-300" id="aimoy-recap-off">—</p></div>
+                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Izin</p><p class="text-base font-black text-amber-300" id="aimoy-recap-izin">—</p></div>
+                    <div class="rounded-xl bg-white/5 p-2"><p class="text-[9px] text-slate-400">Sakit</p><p class="text-base font-black text-rose-300" id="aimoy-recap-sakit">—</p></div>
                 </div>
                 <p id="aimoy-recap-status" class="text-[10px] text-slate-400 mt-2">Memuat rekap...</p>
-                <div class="mt-2.5 space-y-1.5 text-[10px]">
+                <div class="mt-2 space-y-1 text-[10px]">
                     <div class="rounded-lg bg-black/25 px-2.5 py-1.5 text-slate-300"><strong class="text-sky-300">Tanggal OFF:</strong> <span id="aimoy-recap-off-dates">—</span></div>
                     <div class="rounded-lg bg-black/25 px-2.5 py-1.5 text-slate-300"><strong class="text-amber-300">Tanggal Izin:</strong> <span id="aimoy-recap-izin-dates">—</span></div>
                     <div class="rounded-lg bg-black/25 px-2.5 py-1.5 text-slate-300"><strong class="text-rose-300">Tanggal Sakit:</strong> <span id="aimoy-recap-sakit-dates">—</span></div>
                 </div>
             </section>
-
-            <!-- Permanent Onboarding Link for New Staff -->
-            <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Belum punya data wajah?</span>
-                <a href="./register.html" class="font-extrabold text-amber-300 hover:text-amber-200 underline underline-offset-2">Daftar Karyawan Baru →</a>
-            </div>
         </section>
     </div>
 
@@ -365,17 +363,17 @@
         const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
         const vibrate = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} };
 
-        // Live Clock (WITA)
         function updateLiveClock() {
             const el = document.getElementById('live-clock');
             if (!el) return;
             try {
-                el.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date()) + ' WITA';
+                const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+                el.textContent = `${t} WITA`;
             } catch (_) {
-                el.textContent = new Date().toTimeString().slice(0, 8);
+                el.textContent = new Date().toTimeString().slice(0, 5);
             }
         }
-        setInterval(updateLiveClock, 1000);
+        setInterval(updateLiveClock, 5000);
         updateLiveClock();
 
         function aimoyBuildFaceMatcher(rows) {
@@ -400,8 +398,8 @@
             if (bar) bar.style.width = '8%';
             if (val) val.textContent = '8%';
             if (title) title.textContent = 'Verifikasi gerakan kepala';
-            if (copy) copy.textContent = 'Hadapkan wajah lurus ke kamera sebentar.';
-            if (icon) icon.innerHTML = '<span class="text-xl font-black">◎</span>';
+            if (copy) copy.textContent = 'Hadapkan wajah lurus sebentar.';
+            if (icon) icon.innerHTML = '<span class="text-base font-black">◎</span>';
         }
 
         function aimoyGetHeadSignal(faceResult) {
@@ -417,16 +415,27 @@
         function aimoyUpdateHeadProgress(pct, passed = false, stage = 'move') {
             const overlay = document.getElementById('liveness-overlay'), bar = document.getElementById('head-progress-bar'),
                   val = document.getElementById('head-progress-value'), title = document.getElementById('head-progress-title'),
-                  copy = document.getElementById('head-progress-copy'), icon = document.getElementById('head-progress-icon');
+                  copy = document.getElementById('head-progress-copy'), icon = document.getElementById('head-progress-icon'),
+                  bottomWrap = document.getElementById('cam-instruction-wrap');
             const n = Math.max(0, Math.min(100, Math.round(pct || 0)));
             if (bar) bar.style.width = n + '%';
             if (val) val.textContent = n + '%';
-            if (title) title.textContent = passed ? 'Verifikasi berhasil' : 'Verifikasi gerakan kepala';
-            if (copy) copy.textContent = passed ? 'Identitas terkonfirmasi.' : (stage === 'baseline' ? 'Hadapkan wajah lurus sebentar.' : `Gerakkan kepala sedikit ke arah panah ${headLiveness.direction < 0 ? '←' : '→'}.`);
-            if (icon) icon.innerHTML = passed ? '<i class="fas fa-check text-emerald-300"></i>' : `<span class="text-2xl font-black">${stage === 'baseline' ? '◎' : (headLiveness.direction < 0 ? '←' : '→')}</span>`;
+            if (title) title.textContent = passed ? 'Verifikasi berhasil' : (stage === 'baseline' ? 'Tahan posisi wajah lurus' : `Tengok sedikit ke ${headLiveness.direction < 0 ? 'KIRI ←' : 'KANAN →'}`);
+            if (copy) copy.textContent = passed ? 'Identitas terkonfirmasi.' : (stage === 'baseline' ? 'Menyiapkan kalibrasi wajah...' : `Gerakkan kepala mengikuti arah panah ${headLiveness.direction < 0 ? '←' : '→'}`);
+            if (icon) icon.innerHTML = passed ? '<i class="fas fa-check text-emerald-300 text-sm"></i>' : `<span class="text-lg font-black">${stage === 'baseline' ? '◎' : (headLiveness.direction < 0 ? '←' : '→')}</span>`;
+
             if (overlay) {
-                if (passed) setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }, 450);
-                else { overlay.classList.remove('hidden'); overlay.classList.add('flex'); }
+                if (passed) {
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('flex');
+                        if (bottomWrap) bottomWrap.classList.remove('hidden');
+                    }, 400);
+                } else {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                    if (bottomWrap) bottomWrap.classList.add('hidden');
+                }
             }
         }
 
@@ -490,7 +499,7 @@
             if (userLat === 0) return;
             if (!outName) {
                 geoBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> GPS AKTIF';
-                geoBadge.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full';
+                geoBadge.className = 'inline-flex items-center gap-1 text-[9.5px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded-full whitespace-nowrap';
                 return;
             }
             const outlet = dbOutlet.find(o => o.nama === outName);
@@ -503,12 +512,12 @@
                 alertBox.classList.remove('hidden');
                 distText.innerHTML = `Di luar radius <b>${esc(outlet.nama)}</b> (${meters}m / maks ${outlet.radius}m)`;
                 geoBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> LUAR RADIUS (${meters}m)`;
-                geoBadge.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-400/30 px-2.5 py-0.5 rounded-full';
+                geoBadge.className = 'inline-flex items-center gap-1 text-[9.5px] font-bold text-rose-300 bg-rose-500/15 border border-rose-400/30 px-2 py-0.5 rounded-full whitespace-nowrap';
             } else {
                 isLocValid = true;
                 alertBox.classList.add('hidden');
-                geoBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> DALAM RADIUS (${meters}m)`;
-                geoBadge.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full';
+                geoBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> RADIUS OK (${meters}m)`;
+                geoBadge.className = 'inline-flex items-center gap-1 text-[9.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full whitespace-nowrap';
             }
             updateUI(currentFace !== null, isLivenessPassed ? "READY" : "SEARCH");
         }
@@ -555,7 +564,7 @@
                     cekJarak();
                 }, () => {
                     const g = document.getElementById('geo-badge');
-                    if (g) g.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> IZINKAN LOKASI GPS';
+                    if (g) g.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> IZINKAN GPS';
                 }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
             }
 
@@ -617,14 +626,14 @@
             document.getElementById('sel-shift').value = "";
 
             if (!shifts.length) {
-                shiftContainer.innerHTML = '<div class="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-xs text-slate-400 text-center">Belum ada jadwal shift untuk outlet ini</div>';
+                shiftContainer.innerHTML = '<div class="w-full p-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-slate-400 text-center">Belum ada jadwal shift</div>';
             } else {
                 shiftContainer.innerHTML = '';
                 shifts.forEach(s => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = "shift-pill shrink-0 w-[136px] bg-slate-900/80 border border-slate-700/80 text-slate-300 rounded-xl p-3 text-left transition-all snap-center";
-                    btn.innerHTML = `<div class="text-sm font-black uppercase tracking-wide">${esc(s.kode)}</div><div class="text-[10px] font-semibold text-slate-400 mt-0.5"><i class="far fa-clock mr-1"></i>${esc(s.jamMasuk)} - ${esc(s.jamKeluar)}</div>`;
+                    btn.className = "shift-pill shrink-0 w-[132px] bg-slate-900/80 border border-slate-700/80 text-slate-300 rounded-xl p-2.5 text-left transition-all snap-center";
+                    btn.innerHTML = `<div class="text-xs font-black uppercase tracking-wide">${esc(s.kode)}</div><div class="text-[10px] font-semibold text-slate-400 mt-0.5"><i class="far fa-clock mr-1"></i>${esc(s.jamMasuk)} - ${esc(s.jamKeluar)}</div>`;
                     btn.onclick = () => pilihShiftManual(s, btn);
                     shiftContainer.appendChild(btn);
                 });
@@ -640,10 +649,10 @@
             document.getElementById('sel-shift-lembur').value = s.ambangLembur || 60;
 
             document.querySelectorAll('.shift-pill').forEach(el => {
-                el.className = "shift-pill shrink-0 w-[136px] bg-slate-900/80 border border-slate-700/80 text-slate-300 rounded-xl p-3 text-left transition-all snap-center";
+                el.className = "shift-pill shrink-0 w-[132px] bg-slate-900/80 border border-slate-700/80 text-slate-300 rounded-xl p-2.5 text-left transition-all snap-center";
             });
             if (btnEl) {
-                btnEl.className = "shift-pill shrink-0 w-[136px] bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 rounded-xl p-3 text-left transition-all snap-center";
+                btnEl.className = "shift-pill shrink-0 w-[132px] bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 rounded-xl p-2.5 text-left transition-all snap-center";
                 btnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             }
             updateUI(currentFace !== null, isLivenessPassed ? "READY" : "SEARCH");
@@ -787,13 +796,13 @@
 
                             const passed = aimoyUpdateHeadLiveness(resized[0]);
                             if (!passed && !isLivenessPassed) {
-                                hudScanner.className = "absolute border-4 border-sky-400 rounded-3xl z-20 flex flex-col justify-between p-2 transition-all duration-100";
-                                percentEl.className = "text-[10px] font-black text-white bg-sky-600 px-2.5 py-1 rounded-md";
+                                hudScanner.className = "absolute border-4 border-sky-400 rounded-3xl z-20 flex flex-col justify-between p-1.5 transition-all duration-100";
+                                percentEl.className = "text-[9.5px] font-black text-white bg-sky-600 px-2 py-0.5 rounded-md";
                                 currentFace = info;
                                 updateUI(true, "LIVENESS_WAIT");
                             } else {
-                                hudScanner.className = "absolute border-4 border-emerald-400 rounded-3xl z-20 flex flex-col justify-between p-2 transition-all duration-100";
-                                percentEl.className = "text-[10px] font-black text-white bg-emerald-600 px-2.5 py-1 rounded-md";
+                                hudScanner.className = "absolute border-4 border-emerald-400 rounded-3xl z-20 flex flex-col justify-between p-1.5 transition-all duration-100";
+                                percentEl.className = "text-[9.5px] font-black text-white bg-emerald-600 px-2 py-0.5 rounded-md";
 
                                 if (lastRecognizedName !== info.n) {
                                     lastRecognizedName = info.n;
@@ -835,10 +844,10 @@
                                         pendingLookupAt = now;
                                         aimoyCheckPendingRegistration(Array.from(resized[0].descriptor));
                                     }
-                                    hudScanner.className = "absolute border-4 border-amber-400 rounded-3xl z-20 flex flex-col justify-between p-2";
+                                    hudScanner.className = "absolute border-4 border-amber-400 rounded-3xl z-20 flex flex-col justify-between p-1.5";
                                     percentEl.classList.remove('hidden');
-                                    percentEl.textContent = "WAJAH BELUM TERDAFTAR";
-                                    percentEl.className = "text-[10px] font-black text-slate-950 bg-amber-400 px-2.5 py-1 rounded-md";
+                                    percentEl.textContent = "BELUM TERDAFTAR";
+                                    percentEl.className = "text-[9.5px] font-black text-slate-950 bg-amber-400 px-2 py-0.5 rounded-md";
                                     newEmpCard.classList.remove('hidden');
                                     lastRecognizedName = null;
                                     candidateFace = null;
@@ -849,8 +858,8 @@
                             }
                         }
                     } else {
-                        hudScanner.className = "absolute border-2 border-dashed border-white/40 rounded-3xl z-20 flex flex-col justify-between p-2 status-search";
-                        hudScanner.style.left = "20%"; hudScanner.style.top = "18%"; hudScanner.style.width = "60%"; hudScanner.style.height = "64%";
+                        hudScanner.className = "absolute border-2 border-dashed border-white/40 rounded-3xl z-20 flex flex-col justify-between p-1.5 status-search";
+                        hudScanner.style.left = "22%"; hudScanner.style.top = "18%"; hudScanner.style.width = "56%"; hudScanner.style.height = "64%";
                         percentEl.classList.add('hidden');
                         if (!candidateFace || (Date.now() - candidateLastMatchedAt) >= CANDIDATE_GRACE_MS) {
                             lastRecognizedName = null;
@@ -877,8 +886,9 @@
                   outSel = document.getElementById('sel-outlet'), shf = document.getElementById('sel-shift').value,
                   btnIn = document.getElementById('btn-in'), btnOut = document.getElementById('btn-out'),
                   btnIzin = document.getElementById('btn-izin'), btnTukar = document.getElementById('btn-tukar'),
-                  camInst = document.getElementById('cam-instruction'), icon = document.getElementById('avatar-icon'),
-                  liveOv = document.getElementById('liveness-overlay'), todayCard = document.getElementById('today-status-card');
+                  camInst = document.getElementById('cam-instruction'), bottomWrap = document.getElementById('cam-instruction-wrap'),
+                  icon = document.getElementById('avatar-icon'), liveOv = document.getElementById('liveness-overlay'),
+                  todayCard = document.getElementById('today-status-card');
 
             if (found && currentFace) {
                 const mine = (gJadwalHariIni || []).filter(r => r.nama === currentFace.n);
@@ -888,26 +898,27 @@
 
                 if (isGantung) {
                     todayCard.classList.remove('hidden');
-                    document.getElementById('today-status-text').textContent = `Sudah masuk Shift ${ins[ins.length - 1].shift} · Siap absen pulang`;
+                    document.getElementById('today-status-text').textContent = `Sudah masuk Shift ${ins[ins.length - 1].shift} · Siap pulang`;
                 } else {
                     todayCard.classList.add('hidden');
                 }
 
                 if (state === "LIVENESS_WAIT") {
                     nameEl.textContent = currentFace.n;
-                    nameEl.className = "text-sm font-black text-sky-300 truncate";
+                    nameEl.className = "text-[13px] sm:text-sm font-black text-sky-300 truncate";
                     roleEl.textContent = "VERIFIKASI GERAKAN KEPALA";
                     icon.textContent = "↔";
-                    camInst.innerHTML = `<i class="fas fa-arrows-left-right text-amber-300"></i> IKUTI PANAH ${headLiveness.direction < 0 ? '←' : '→'}`;
                     liveOv.classList.remove('hidden'); liveOv.classList.add('flex');
+                    if (bottomWrap) bottomWrap.classList.add('hidden');
                     btnIn.disabled = true; btnOut.disabled = true; btnIzin.disabled = true; btnTukar.disabled = true;
                 } else if (state === "READY") {
                     nameEl.textContent = currentFace.n;
-                    nameEl.className = "text-sm font-black text-white truncate";
+                    nameEl.className = "text-[13px] sm:text-sm font-black text-white truncate";
                     roleEl.textContent = `${currentFace.r} · ${currentFace.o}`;
                     icon.textContent = "✅";
                     camInst.innerHTML = `<i class="fas fa-lock text-emerald-400"></i> IDENTITAS TERVERIFIKASI`;
                     liveOv.classList.add('hidden'); liveOv.classList.remove('flex');
+                    if (bottomWrap) bottomWrap.classList.remove('hidden');
 
                     const hasOutlet = Boolean(outSel.value);
                     btnIzin.disabled = !hasOutlet;
@@ -918,11 +929,12 @@
                 }
             } else {
                 nameEl.textContent = "Menunggu Wajah...";
-                nameEl.className = "text-sm font-black text-slate-300 truncate";
+                nameEl.className = "text-[13px] sm:text-sm font-black text-slate-300 truncate";
                 roleEl.textContent = "Arahkan kamera ke wajah Anda";
                 icon.textContent = "👤";
                 camInst.innerHTML = `<i class="fas fa-user-viewfinder text-sky-400"></i> ARAHKAN WAJAH KE BINGKAI`;
                 liveOv.classList.add('hidden'); liveOv.classList.remove('flex');
+                if (bottomWrap) bottomWrap.classList.remove('hidden');
                 todayCard.classList.add('hidden');
                 outSel.disabled = false;
                 document.getElementById('outlet-chevron').classList.remove('hidden');
@@ -941,8 +953,8 @@
             document.querySelectorAll('.swal-shift-card').forEach(el => {
                 const active = el.dataset.kode === kode;
                 el.className = active
-                    ? "swal-shift-card shrink-0 w-[135px] rounded-xl p-3.5 text-center border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 snap-center"
-                    : "swal-shift-card shrink-0 w-[135px] rounded-xl p-3.5 text-center border border-slate-700 bg-slate-900 text-slate-400 snap-center";
+                    ? "swal-shift-card shrink-0 w-[130px] rounded-xl p-3 text-center border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 snap-center"
+                    : "swal-shift-card shrink-0 w-[130px] rounded-xl p-3 text-center border border-slate-700 bg-slate-900 text-slate-400 snap-center";
                 if (active) el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             });
         };
@@ -994,8 +1006,8 @@
                 const sel = s.kode === shift.kode;
                 const cls = sel ? "border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300" : "border border-slate-700 bg-slate-900 text-slate-400";
                 const clk = isGantung ? "" : `onclick="window.pilihShiftDiPopup('${esc(s.kode)}','${esc(s.jamMasuk)}','${esc(s.jamKeluar)}','${esc(s.toleransi)}','${esc(s.ambangLembur || 60)}')"`;
-                return `<button type="button" ${clk} data-kode="${esc(s.kode)}" class="swal-shift-card shrink-0 w-[135px] rounded-xl p-3.5 text-center snap-center ${cls}">
-                    <div class="text-sm font-black uppercase">${esc(s.kode)}</div>
+                return `<button type="button" ${clk} data-kode="${esc(s.kode)}" class="swal-shift-card shrink-0 w-[130px] rounded-xl p-3 text-center snap-center ${cls}">
+                    <div class="text-xs font-black uppercase">${esc(s.kode)}</div>
                     <div class="text-[10px] mt-0.5">${esc(s.jamMasuk)} - ${esc(s.jamKeluar)}</div>
                 </button>`;
             }).join('');
@@ -1004,7 +1016,7 @@
                 title: `Halo, ${esc(faceInfo.n)}!`,
                 html: `<div class="text-left text-xs space-y-2.5">
                     <div class="rounded-xl bg-sky-500/10 border border-sky-400/25 p-2.5 text-sky-200 font-bold"><i class="fas fa-store mr-1.5"></i>${esc(faceInfo.o)}</div>
-                    <div class="flex gap-2.5 overflow-x-auto pb-2 snap-x hide-scroll ${isGantung ? 'justify-center' : ''}">${cards}</div>
+                    <div class="flex gap-2 overflow-x-auto pb-1.5 snap-x hide-scroll ${isGantung ? 'justify-center' : ''}">${cards}</div>
                     <p class="text-[10px] text-slate-400 text-center">${isGantung ? 'Shift dikunci untuk absen pulang' : 'Geser kartu jika ingin mengganti shift'}</p>
                 </div>`,
                 showDenyButton: true,
@@ -1018,7 +1030,6 @@
                 if (res.isConfirmed) kirimAbsen('Masuk');
                 else if (res.isDenied) kirimAbsen('Pulang');
                 else {
-                    // Tetap pertahankan isLivenessPassed agar tidak perlu ulang gerakan kepala
                     isPrompting = false;
                     popupDismissedUntil = Date.now() + 5000;
                     updateUI(true, "READY");
