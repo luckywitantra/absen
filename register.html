@@ -20,7 +20,6 @@
       --green: #059669;
       --amber: #d97706;
       --rose: #e11d48;
-      --guide-color: #94a3b8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -63,7 +62,9 @@
     /* Global Alert Banner */
     .banner {
       display: none; margin-bottom: 14px; padding: 13px 14px; border-radius: 14px;
-      font-size: 12.5px; line-height: 1.5; font-weight: 600; animation: slideDown .2s ease-out;
+      font-size: 12.5px; line-height: 1.5; font-weight: 600;
+      overflow-wrap: anywhere; word-break: break-word;
+      animation: slideDown .2s ease-out;
     }
     .banner.show { display: block; }
     .banner.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
@@ -216,7 +217,7 @@
     <!-- STEP 1: DATA DIRI -->
     <section id="panel-step-1" class="card">
       <h2 class="card-title">1. Lengkapi Data Karyawan</h2>
-      <p class="card-sub">Isi nama sesuai identitas dan pilih outlet penempatan Anda.</p>
+      <p class="card-sub">Isi nama sesuai identitas dan pilih outlet penempatan.</p>
 
       <div class="field">
         <label for="nama">Nama Lengkap Sesuai Identitas</label>
@@ -267,7 +268,7 @@
         </div>
 
         <svg class="guide-svg" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
-          <ellipse id="oval-ring" class="oval-ring" cx="180" cy="230" rx="105" ry="142"
+          <ellipse id="oval-ring" class="oval-ring" cx="180" cy="240" rx="108" ry="148"
             fill="rgba(15,23,42,0.12)" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="10 7" />
         </svg>
       </div>
@@ -289,7 +290,7 @@
     <section id="panel-step-3" class="card hidden" style="text-align:center">
       <div class="success-badge">✓</div>
       <h2 class="card-title">Pendaftaran Berhasil Dikirim</h2>
-      <p class="card-sub" style="margin-bottom:0">Data wajah Anda telah masuk ke antrean persetujuan owner.</p>
+      <p class="card-sub" style="margin-bottom:0">Data wajah telah masuk ke antrean persetujuan owner.</p>
 
       <div class="receipt" style="text-align:left">
         <div class="receipt-row"><span>Nama Lengkap</span><strong id="rec-nama">-</strong></div>
@@ -499,13 +500,13 @@
               const centerX = (box.x + box.width / 2) / video.videoWidth;
               const centerY = (box.y + box.height / 2) / video.videoHeight;
 
-              if (ratioW < 0.24) {
+              if (ratioW < 0.20) {
                 facePositionReady = false;
                 setOvalState('warn', 'DEKATKAN WAJAH KE KAMERA');
-              } else if (ratioW > 0.72) {
+              } else if (ratioW > 0.75) {
                 facePositionReady = false;
-                setOvalState('warn', 'JAUHKAN SEDIKIT WAJAH ANDA');
-              } else if (Math.abs(centerX - 0.5) > 0.18 || Math.abs(centerY - 0.48) > 0.2) {
+                setOvalState('warn', 'JAUHKAN SEDIKIT WAJAH');
+              } else if (Math.abs(centerX - 0.5) > 0.22 || Math.abs(centerY - 0.5) > 0.24) {
                 facePositionReady = false;
                 setOvalState('warn', 'GESER WAJAH KE TENGAH OVAL');
               } else {
@@ -543,19 +544,25 @@
       $('btn-capture').disabled = true;
       $('btn-capture').textContent = 'Memindai...';
 
-      // Flash effect
       const flash = $('flash-layer');
       flash.style.opacity = '0.85';
       setTimeout(() => { flash.style.opacity = '0'; }, 160);
 
       try {
-        const dets = await faceapi.detectAllFaces(
-          video,
-          new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.55 })
-        ).withFaceLandmarks().withFaceDescriptor();
+        const detectorOpts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.52 });
+        const allFaces = await faceapi.detectAllFaces(video, detectorOpts);
 
-        if (!dets.length) throw new Error('Wajah tidak tertangkap jelas. Silakan pindai ulang.');
-        if (dets.length > 1) throw new Error('Terdeteksi lebih dari satu wajah di layar. Pastikan hanya Anda.');
+        if (!allFaces.length) throw new Error('Wajah tidak tertangkap jelas. Silakan pindai ulang.');
+        if (allFaces.length > 1) throw new Error('Terdeteksi lebih dari satu wajah di layar. Pastikan hanya satu orang.');
+
+        const singleFace = await faceapi
+          .detectSingleFace(video, detectorOpts)
+          .withFaceLandmarks()
+          .withFaceDescriptor();
+
+        if (!singleFace || !singleFace.descriptor) {
+          throw new Error('Gagal mengekstrak fitur wajah. Pastikan pencahayaan terang dan pindai ulang.');
+        }
 
         // Freeze snapshot to canvas
         const snap = $('snapshot');
@@ -570,7 +577,7 @@
 
         isFrozen = true;
         $('cam-stage').classList.add('frozen');
-        descriptor = Array.from(dets[0].descriptor);
+        descriptor = Array.from(singleFace.descriptor);
 
         setOvalState('warn', 'MEMERIKSA DATABASE...');
         showBanner('Memeriksa kecocokan wajah dengan database karyawan...', 'info');
@@ -593,7 +600,7 @@
         $('cam-stage').classList.remove('frozen');
         descriptor = null;
         duplicateCheckDone = false;
-        showBanner(e.message, 'err');
+        showBanner(e.message || 'Terjadi kesalahan saat memindai wajah.', 'err');
         startLiveGuide();
       } finally {
         $('btn-capture').disabled = false;
