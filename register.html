@@ -1,37 +1,681 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10234b"><title>AiMoy — Pendaftaran Karyawan</title><script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><style>
-:root{--navy:#10234b;--blue:#2563eb;--ink:#15223b;--muted:#66758e;--line:#e2e8f0;--bg:#f3f6fb;--green:#047857}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#dbeafe 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:980px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;gap:14px;padding:8px 4px 22px}.logo{width:52px;height:52px;object-fit:contain;border-radius:16px;background:white;padding:4px;box-shadow:0 8px 24px #10234b12}.brand{font-size:11px;letter-spacing:.18em;font-weight:900;color:var(--blue)}h1{margin:4px 0;font-size:clamp(24px,4vw,34px);letter-spacing:-.04em;color:var(--navy)}.subtitle{margin:0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px}.card{background:#ffffffed;border:1px solid #e3eaf4;border-radius:24px;padding:22px;box-shadow:0 18px 50px #10234b0a}.step{display:flex;align-items:center;gap:10px;margin-bottom:18px}.num{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#eaf1ff;color:var(--blue);font-weight:900}.step h2{margin:0;font-size:16px}.step p{margin:3px 0 0;color:var(--muted);font-size:12px}label{display:block;font-size:12px;font-weight:800;color:#34445f;margin:15px 0 7px}input,select{width:100%;padding:13px 14px;border:1px solid #d8e1ee;border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus{border-color:#5b8af7;box-shadow:0 0 0 3px #2563eb17}.video-wrap{position:relative;overflow:hidden;background:#0b1732;border-radius:19px;aspect-ratio:4/3;display:grid;place-items:center;margin-top:12px;isolation:isolate}.face-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.scan-pill{position:absolute;z-index:3;top:12px;left:12px;padding:7px 10px;border-radius:999px;background:#07152dcc;border:1px solid #ffffff3b;color:#eaf2ff;font-size:10px;font-weight:900;letter-spacing:.06em;display:flex;align-items:center;gap:7px}.scan-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24}.scan-pill.ready .scan-dot{background:#34d399}.scan-pill.error .scan-dot{background:#fb7185}.scan-line{stroke-dasharray:7 8;animation:scan-dash 2.2s linear infinite}@keyframes scan-dash{to{stroke-dashoffset:-60}}.video-wrap.scanning:after{content:"";position:absolute;z-index:1;left:12%;right:12%;height:2px;top:22%;background:linear-gradient(90deg,transparent,#60a5fa,#a5f3fc,transparent);box-shadow:0 0 15px #60a5fa;animation:scan-sweep 3s ease-in-out infinite;pointer-events:none}@keyframes scan-sweep{0%,100%{top:22%;opacity:.35}50%{top:75%;opacity:1}}.video-wrap.face-ok .face-guide .guide-main{stroke:#34d399}.video-wrap.face-bad .face-guide .guide-main{stroke:#fb7185}video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera-placeholder{position:absolute;color:#c7d4ed;text-align:center;padding:20px;font-size:13px;pointer-events:none}.camera-placeholder span{display:block;font-size:30px;margin-bottom:10px}.camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}button{border:0;border-radius:13px;padding:13px 15px;font:inherit;font-size:13px;font-weight:850;cursor:pointer;transition:transform .15s,opacity .15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;box-shadow:0 8px 20px #2563eb24}.secondary{background:#eef3fa;color:#33445f}.submit{width:100%;margin-top:18px;background:var(--navy);color:white;padding:16px}.hint{background:#f0f6ff;border:1px solid #dce9ff;color:#415778;border-radius:14px;padding:13px;font-size:12px;line-height:1.6;margin-top:14px}.consent{display:flex;gap:10px;align-items:flex-start;margin-top:15px;font-size:12px;line-height:1.55;color:#52627b}.consent input{width:17px;height:17px;margin-top:1px;flex:none}.status{display:none;margin-top:14px;padding:13px 14px;border-radius:13px;font-size:13px;line-height:1.5}.status.show{display:block}.status.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.status.err{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.status.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.privacy{margin:15px 2px 0;color:#748198;font-size:11px;line-height:1.6}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #cdebdc;background:#f0fdf4;color:#047857;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.04em}.side-title{font-size:19px;font-weight:900;letter-spacing:-.03em;margin:14px 0 8px}.side-copy{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.flow{display:grid;gap:14px;margin-top:22px}.flow-item{display:flex;gap:12px;align-items:flex-start}.flow-icon{width:38px;height:38px;display:grid;place-items:center;background:#f0f5ff;color:#2759bc;border-radius:13px;flex:none}.flow-item strong{display:block;font-size:12px;margin:2px 0 4px}.flow-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8290a6;font-size:11px;padding:18px 4px 0}.footer a{color:#315db4;text-decoration:none;font-weight:800}@media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:14px 12px 30px}.card{padding:18px;border-radius:20px}.layout .side{order:2}.camera-actions{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>AiMoy — Pendaftaran Karyawan Baru</title>
+  <link rel="icon" type="image/png" href="./logoaimoy.png">
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f1f5f9;
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --guide-color: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 85% 0%, #dbeafe 0%, transparent 38%), var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+    .shell { max-width: 560px; margin: 0 auto; padding: 16px 14px 36px; }
 
-/* v55: simplified self-service registration layout */
-.shell{max-width:760px;padding-top:18px}.top{padding-bottom:16px}.logo{width:46px;height:46px;border-radius:14px}.subtitle{font-size:13px}.layout{grid-template-columns:minmax(0,640px);justify-content:center;gap:0}.layout>.side{display:none}.card{padding:clamp(16px,3vw,26px);border-radius:22px;box-shadow:0 14px 38px #10234b0b}.step{margin-bottom:14px}.step h2{font-size:15px}.step p{font-size:11px}.hint{padding:10px 12px;font-size:11px}.video-wrap{aspect-ratio:4/3;max-height:440px}.camera-actions button{min-height:46px}.submit{min-height:50px}.footer{max-width:640px;margin:auto}.privacy{font-size:11px}.register-attendance-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 13px;border-radius:12px;background:#edf4ff;border:1px solid #d8e6ff;color:#1e4ca5;font-size:12px;font-weight:900;text-decoration:none;min-height:42px}.register-attendance-link:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
-@media(max-width:480px){.shell{padding:12px 10px 24px}.top{gap:10px;padding:4px 2px 14px}.logo{width:40px;height:40px}.register-attendance-link{width:100%;justify-content:center}h1{font-size:24px}.card{padding:15px;border-radius:18px}.camera-actions{gap:7px}.camera-actions button{padding:12px 8px;font-size:12px}.video-wrap{border-radius:16px}.consent{font-size:11px}.submit{font-size:12px;padding:14px 10px}}
-</style></head><body><main class="shell"><header class="top"><img class="logo" src="./logoaimoy.png" alt="AiMoy"><div><div class="brand">AIMOY · HUMAN CAPITAL</div><h1>Pendaftaran Karyawan</h1><p class="subtitle">Isi data, pindai wajah, lalu tunggu persetujuan owner.</p><a class="register-attendance-link" href="./index.html"><span aria-hidden="true">←</span> Kembali ke absensi</a></div></header><div class="layout"><section class="card"><div class="step"><div class="num">1</div><div><h2>Data karyawan</h2><p>Isi nama dan outlet penempatan.</p></div></div><form id="reg-form"><label for="nama">Nama lengkap sesuai identitas</label><input id="nama" name="nama" autocomplete="name" maxlength="100" minlength="3" required placeholder="Contoh: ANDI PRATAMA" autocapitalize="characters" aria-describedby="nama-hint"><div id="nama-hint" class="privacy" style="margin:6px 2px 0">Nama otomatis menjadi HURUF KAPITAL. Spasi di awal/akhir dihapus dan spasi ganda dirapikan.</div><label for="outlet">Outlet penempatan</label><select id="outlet" name="outlet" required><option value="">Memuat daftar outlet…</option></select><label for="telepon">Nomor WhatsApp / telepon <span style="font-weight:500;color:#8390a4">(opsional)</span></label><input id="telepon" name="telepon" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xxxxxxxxxx"><input id="role" type="hidden" value="Staff"><div class="step" style="margin:20px 0 10px"><div class="num">2</div><div><h2>Pindai wajah</h2><p>Pastikan satu wajah berada di dalam garis bantu.</p></div></div><div class="video-wrap"><video id="video" autoplay muted playsinline aria-label="Pratinjau kamera untuk registrasi wajah"></video><div id="placeholder" class="camera-placeholder"><span>◎</span>Aktifkan kamera untuk mengambil data wajah</div><div id="scan-pill" class="scan-pill"><span class="scan-dot"></span><span id="scan-label">KAMERA BELUM AKTIF</span></div><svg class="face-guide" viewBox="0 0 640 480" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="guideGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><path d="M115 70h45 M115 70v45 M525 70h-45 M525 70v45 M115 410h45 M115 410v-45 M525 410h-45 M525 410v-45" fill="none" stroke="url(#guideGlow)" stroke-width="5" stroke-linecap="round"/><ellipse class="guide-main" cx="320" cy="235" rx="125" ry="158" fill="#60a5fa" fill-opacity=".045" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="9 8"/><path class="scan-line" d="M202 235h236" stroke="#67e8f9" stroke-width="1.5" opacity=".75"/><path d="M320 70v24 M320 376v24 M180 235h20 M440 235h20" stroke="#dbeafe" stroke-width="2" opacity=".7"/></svg></div><div class="camera-actions"><button id="start" type="button" class="secondary">Aktifkan kamera</button><button id="capture" type="button" class="primary" disabled>Ambil data wajah</button></div><div id="face-state" class="privacy">Belum ada data wajah. Pastikan hanya satu wajah terlihat, hadap kamera, dan gunakan pencahayaan yang cukup.</div><label class="consent"><input id="consent" type="checkbox" required><span>Saya menyatakan data yang saya isi benar dan menyetujui pemrosesan template biometrik wajah untuk verifikasi absensi AiMoy. Saya memahami pendaftaran belum aktif sampai disetujui owner.</span></label><button id="submit" class="submit" type="submit">Kirim pendaftaran <span aria-hidden="true">→</span></button><div id="status" class="status" role="status" aria-live="polite"></div><button id="wa-forward" type="button" class="submit" style="display:none;margin-top:10px;background:#128c7e" aria-label="Bagikan informasi pendaftaran melalui WhatsApp">↗ Forward ke grup WhatsApp</button><div id="wa-hint" class="privacy" style="display:none;margin-top:8px">WhatsApp akan terbuka untuk memilih grup tujuan. Periksa pesan sebelum mengirim.</div></form></section><aside class="card side"><span class="pill">● OWNER APPROVAL REQUIRED</span><h2 class="side-title">Pendaftaran yang aman dan terkontrol</h2><p class="side-copy">Anda dapat mengisi data sendiri tanpa username dan password. Data tidak langsung menjadi karyawan aktif; owner akan memeriksa dan memutuskan permohonan.</p><div class="flow"><div class="flow-item"><div class="flow-icon">01</div><div><strong>Isi data dan ambil wajah</strong><p>Gunakan nama sesuai identitas dan pilih outlet yang benar.</p></div></div><div class="flow-item"><div class="flow-icon">02</div><div><strong>Menunggu pemeriksaan owner</strong><p>Permohonan disimpan dengan status menunggu. Pengajuan ganda pada nama dan outlet yang sama dicegah.</p></div></div><div class="flow-item"><div class="flow-icon">03</div><div><strong>Aktif setelah disetujui</strong><p>Setelah disetujui, data masuk master karyawan dan wajah tersedia untuk absensi kiosk.</p></div></div></div><div class="hint" style="margin-top:24px"><b>Perlindungan data</b><br>Template wajah dikirim ke backend AiMoy untuk disimpan di Google Sheets. Gunakan perangkat tepercaya dan jangan mendaftarkan wajah orang lain tanpa persetujuannya.</div><p class="privacy">Jika salah memilih outlet atau data sudah pernah didaftarkan, hubungi owner/admin. Halaman ini tidak memberi akses untuk mengubah data karyawan yang telah aktif.</p></aside></div><footer class="footer"><span>© AiMoy Human Capital · Self-service registration</span><a href="./index.html">Kembali ke absensi</a></footer></main><script>
-const API_URL='https://script.google.com/macros/s/AKfycby1bFf9dO88Ouah2MGtnNjW6Tjx9jx2fXGNBzBVe6LyuBhrbDJiTYaqSJIZehvv_DrtFQ/exec';const $=id=>document.getElementById(id);let stream=null,descriptor=null,modelsReady=false,duplicateBlocked=false,duplicateCheckDone=false,checkingDuplicate=false;
-function showStatus(msg,kind='info'){const e=$('status');e.textContent=msg;e.className='status show '+kind;}
-function normalizeEmployeeName(value){return String(value||'').toLocaleUpperCase('id-ID').replace(/\s+/g,' ').trim();}
-$('nama').addEventListener('input',()=>{const el=$('nama'),start=el.selectionStart,old=el.value;let value=old.toLocaleUpperCase('id-ID').replace(/\s{2,}/g,' ');if(value.startsWith(' '))value=value.trimStart();if(value!==old){const delta=old.length-value.length;el.value=value;try{el.setSelectionRange(Math.max(0,(start||value.length)-delta),Math.max(0,(start||value.length)-delta));}catch(_){}}el.setCustomValidity('');$('nama-hint').textContent='Nama tersimpan sebagai HURUF KAPITAL. Spasi awal/akhir dan spasi ganda dibersihkan otomatis.';});
-$('nama').addEventListener('blur',()=>{$('nama').value=normalizeEmployeeName($('nama').value);});
-async function api(action,payload={}){const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,payload})});if(!r.ok)throw Error('Koneksi server gagal ('+r.status+').');return r.json();}
-async function loadOutlets(){try{const d=await api('registration_init');if(d.status!=='ready')throw Error(d.message||'Daftar outlet tidak tersedia.');$('outlet').innerHTML='<option value="">Pilih outlet penempatan…</option>'+(d.outlets||[]).map(x=>'<option value="'+String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'">'+String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</option>').join('');if(!(d.outlets||[]).length)throw Error('Belum ada outlet yang terdaftar. Hubungi owner.');}catch(e){$('outlet').innerHTML='<option value="">Gagal memuat outlet</option>';showStatus(e.message,'err');}}
-async function startRegistrationCamera({automatic=false}={}){
- const b=$('start'); if(stream&&stream.active)return;
- b.disabled=true; b.textContent=automatic?'Meminta izin kamera…':'Menyiapkan kamera…';
- try{
-  if(!window.isSecureContext)throw Error('Halaman harus dibuka melalui HTTPS');
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('Browser tidak menyediakan akses kamera');
-  if(!window.faceapi)throw Error('Library pengenalan wajah belum termuat. Periksa koneksi internet dan URL CDN');
-  if(!modelsReady){showStatus('Memuat model pengenalan wajah…','info');const MODEL_URL='https://justadudewhohacks.github.io/face-api.js/models';await Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)]);modelsReady=true;}
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('video').srcObject=stream;await $('video').play();$('placeholder').style.display='none';$('capture').disabled=false;$('video').parentElement.classList.add('scanning');$('scan-pill').className='scan-pill';$('scan-label').textContent='POSISIKAN WAJAH';$('face-state').textContent='Sejajarkan wajah di dalam oval, pastikan hanya satu wajah terlihat dan pencahayaan cukup.';showStatus('Kamera siap. Ikuti garis bantu, lalu ambil data wajah. Sistem akan memeriksa kemungkinan duplikasi.','info');
- }catch(e){const msg=e.name==='NotAllowedError'?'Izin kamera ditolak atau belum diberikan. Izinkan kamera melalui ikon gembok/pengaturan situs browser, lalu tekan Aktifkan kamera.':e.name==='NotFoundError'?'Kamera tidak ditemukan pada perangkat ini.':e.name==='NotReadableError'?'Kamera sedang digunakan aplikasi atau tab lain. Tutup aplikasi tersebut lalu coba lagi.':e.message||'Terjadi kesalahan saat menyiapkan kamera.';showStatus('Kamera/model tidak dapat diaktifkan: '+msg+'. Browser tidak mengizinkan aplikasi memberi izin kamera secara paksa.','err');}
- finally{b.disabled=false;b.textContent=stream&&stream.active?'Kamera aktif':'Coba aktifkan kamera lagi';}
-}
-$('start').addEventListener('click',()=>startRegistrationCamera());
-async function checkFaceDuplicateNow(){if(!descriptor||descriptor.length!==128)return false;checkingDuplicate=true;duplicateCheckDone=false;duplicateBlocked=false;$('submit').disabled=true;$('scan-pill').className='scan-pill';$('scan-label').textContent='MEMERIKSA DATABASE';$('face-state').textContent='Wajah tertangkap. Memeriksa kecocokan dengan master karyawan dan antrean pendaftaran…';showStatus('Memeriksa apakah wajah sudah pernah terdaftar…','info');try{const r=await api('employee_registration_check_face',{descriptor:descriptor});if(r.status!=='success')throw Error(r.message||'Pemeriksaan wajah gagal.');duplicateBlocked=!!r.duplicate;duplicateCheckDone=true;if(duplicateBlocked){$('video').parentElement.classList.remove('face-ok');$('video').parentElement.classList.add('face-bad');$('scan-pill').className='scan-pill error';$('scan-label').textContent='WAJAH SUDAH TERDAFTAR';$('face-state').textContent='Pendaftaran diblokir: wajah terindikasi sudah ada pada database karyawan atau antrean pendaftaran. Hubungi owner/admin untuk pemeriksaan.';showStatus(r.message||'Wajah terindikasi sudah terdaftar. Anda tidak dapat meneruskan pendaftaran.','err');$('submit').disabled=true;return false;}$('video').parentElement.classList.remove('face-bad');$('video').parentElement.classList.add('face-ok');$('scan-pill').className='scan-pill ready';$('scan-label').textContent='PEMERIKSAAN AWAL LOLOS';$('face-state').textContent='Pemeriksaan awal tidak menemukan wajah yang mirip. Pemeriksaan diulang saat permohonan dikirim dan saat owner menyetujui.';showStatus('Pemeriksaan awal lolos. Lengkapi data dan persetujuan untuk melanjutkan.','ok');$('submit').disabled=false;return true;}catch(e){duplicateCheckDone=false;$('scan-pill').className='scan-pill error';$('scan-label').textContent='PEMERIKSAAN GAGAL';$('face-state').textContent='Pemeriksaan database belum berhasil. Demi mencegah data ganda, pendaftaran dikunci sampai pemeriksaan berhasil.';showStatus('Tidak dapat memeriksa database: '+e.message+'. Periksa koneksi lalu pindai ulang wajah.','err');$('submit').disabled=true;return false;}finally{checkingDuplicate=false;}}
-$('capture').addEventListener('click',async()=>{if(!stream){showStatus('Aktifkan kamera terlebih dahulu.','err');return;}const b=$('capture');b.disabled=true;b.textContent='Menganalisis…';descriptor=null;duplicateCheckDone=false;duplicateBlocked=false;$('submit').disabled=true;$('video').parentElement.classList.remove('face-ok','face-bad');try{const dets=await faceapi.detectAllFaces($('video'),new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.58})).withFaceLandmarks().withFaceDescriptors();if(!dets.length)throw Error('Wajah belum terdeteksi. Posisikan wajah dalam oval dan perbaiki pencahayaan.');if(dets.length>1)throw Error('Terdeteksi lebih dari satu wajah. Pastikan hanya pendaftar yang terlihat di kamera.');descriptor=Array.from(dets[0].descriptor);b.textContent='Memeriksa duplikasi…';await checkFaceDuplicateNow();b.textContent='Pindai ulang wajah';}catch(e){descriptor=null;duplicateCheckDone=false;duplicateBlocked=false;$('video').parentElement.classList.remove('face-ok');$('video').parentElement.classList.add('face-bad');$('scan-pill').className='scan-pill error';$('scan-label').textContent='WAJAH BELUM VALID';$('face-state').textContent='Belum ada data wajah yang valid.';$('submit').disabled=true;showStatus(e.message,'err');b.textContent='Coba pindai lagi';}finally{b.disabled=false;}});
-$('reg-form').addEventListener('submit',async e=>{e.preventDefault();if(!$('consent').checked){showStatus('Persetujuan pemrosesan data wajib dicentang.','err');return;}if(!descriptor||descriptor.length!==128){showStatus('Ambil data wajah terlebih dahulu.','err');return;}if(duplicateBlocked){showStatus('Pendaftaran dihentikan karena wajah terindikasi sudah terdaftar. Hubungi owner/admin.','err');return;}if(!duplicateCheckDone||checkingDuplicate){showStatus('Tunggu sampai pemeriksaan database wajah selesai.','err');return;}if(!$('outlet').value){showStatus('Pilih outlet penempatan.','err');return;}const b=$('submit');b.disabled=true;b.textContent='Mengirim permohonan…';try{const cleanName=normalizeEmployeeName($('nama').value);if(!cleanName||/\s{2,}/.test(cleanName)||cleanName.length<3){showStatus('Periksa nama lengkap. Nama minimal 3 karakter dan spasi harus rapi.','err');b.disabled=false;b.textContent='Kirim pendaftaran →';return;}const submittedOutlet=$('outlet').value;const submittedPhone=$('telepon').value.trim();const d=await api('employee_registration_submit',{nama:cleanName,role:'Staff',outlet:submittedOutlet,telepon:submittedPhone,descriptor:descriptor,consent:true});if(d.status!=='success')throw Error(d.message||'Permohonan gagal dikirim.');const requestId=d.requestId||'Tidak tersedia';const waMessage='PENDAFTARAN KARYAWAN AIMOY\nNama: '+cleanName+'\nOutlet: '+submittedOutlet+'\nStatus: MENUNGGU PERSETUJUAN OWNER\nNo. referensi: '+requestId+'\nMohon owner memeriksa dan menyetujui pendaftaran ini melalui dashboard AiMoy.';$('wa-forward').dataset.message=waMessage;$('wa-forward').style.display='block';$('wa-hint').style.display='block';showStatus(d.message+' Referensi pendaftaran: '+requestId+'. Tekan “Forward ke grup WhatsApp” untuk membagikan pemberitahuan ke grup.','ok');$('reg-form').reset();$('wa-forward').style.display='block';$('wa-hint').style.display='block';descriptor=null;duplicateBlocked=false;duplicateCheckDone=false;$('face-state').textContent='Permohonan telah dikirim; template wajah menunggu persetujuan owner.';$('capture').disabled=true;$('submit').disabled=true;$('scan-pill').className='scan-pill ready';$('scan-label').textContent='MENUNGGU PERSETUJUAN';b.textContent='Permohonan terkirim';}catch(err){showStatus(err.message,'err');b.disabled=false;b.textContent='Kirim pendaftaran untuk persetujuan →';}});
-$('wa-forward').addEventListener('click',()=>{const message=$('wa-forward').dataset.message||'';if(!message){showStatus('Pesan pendaftaran belum tersedia.','err');return;}const url='https://wa.me/?text='+encodeURIComponent(message);window.open(url,'_blank','noopener,noreferrer');});
-window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});loadOutlets();$('submit').disabled=true;
-// Minta akses kamera otomatis saat halaman selesai dimuat, seperti halaman absensi.
-// Browser tetap meminta persetujuan pengguna jika izin belum pernah diberikan.
-window.addEventListener('load',()=>{startRegistrationCamera({automatic:true});},{once:true});
-</script></body></html>
+    /* Header */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px 16px; }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 44px; height: 44px; object-fit: contain; border-radius: 13px; background: #fff; padding: 4px; box-shadow: 0 4px 14px rgba(15,23,42,.08); }
+    .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: .16em; color: var(--blue); text-transform: uppercase; }
+    h1 { margin: 2px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 11px;
+      background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px;
+      font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+      background: #fff; padding: 10px; border-radius: 16px; border: 1px solid var(--line);
+    }
+    .step-item { display: flex; align-items: center; gap: 8px; opacity: .45; transition: opacity .2s; }
+    .step-item.active, .step-item.done { opacity: 1; }
+    .step-dot {
+      width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; background: #e2e8f0; color: #475569; flex: none;
+    }
+    .step-item.active .step-dot { background: var(--blue); color: #fff; }
+    .step-item.done .step-dot { background: var(--green); color: #fff; }
+    .step-text { font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--navy); }
+
+    /* Global Alert Banner */
+    .banner {
+      display: none; margin-bottom: 14px; padding: 13px 14px; border-radius: 14px;
+      font-size: 12.5px; line-height: 1.5; font-weight: 600; animation: slideDown .2s ease-out;
+    }
+    .banner.show { display: block; }
+    .banner.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .banner.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .banner.err { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Card */
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 20px 18px; box-shadow: 0 12px 32px rgba(15,23,42,.05);
+    }
+    .card-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .card-sub { margin: 4px 0 16px; font-size: 12px; color: var(--muted); }
+
+    /* Form Controls */
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%; padding: 13px 14px; border: 1.5px solid #cbd5e1; border-radius: 13px;
+      background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600;
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+    .field-hint { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    /* Camera Stage */
+    .cam-stage {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 440px;
+      background: #090d16; border-radius: 18px; overflow: hidden; isolation: isolate;
+    }
+    @media (min-width: 540px) { .cam-stage { aspect-ratio: 4 / 3; } }
+    video, canvas#snapshot {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    video { transform: scaleX(-1); }
+    canvas#snapshot { display: none; z-index: 2; }
+    .cam-stage.frozen canvas#snapshot { display: block; }
+
+    .flash-layer {
+      position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 6;
+      pointer-events: none; transition: opacity .18s ease-out;
+    }
+
+    .cam-placeholder {
+      position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+      color: #cbd5e1; font-size: 13px; gap: 10px;
+    }
+    .cam-spinner {
+      width: 30px; height: 30px; border: 3px solid rgba(255,255,255,.2);
+      border-top-color: #60a5fa; border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .guide-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+    .oval-ring { transition: stroke .25s ease, fill .25s ease; }
+
+    .live-pill {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4;
+      background: rgba(15, 23, 42, .82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.18); color: #f8fafc;
+      padding: 7px 13px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: .03em; display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex: none; }
+    .live-pill.warn .live-dot { background: #fbbf24; }
+    .live-pill.ready .live-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .live-pill.bad .live-dot { background: #fb7185; }
+
+    /* Buttons */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    button {
+      border: 0; border-radius: 13px; padding: 13px 16px; font: inherit; font-size: 13px;
+      font-weight: 800; cursor: pointer; transition: transform .12s, background-color .15s, opacity .15s;
+      min-height: 48px;
+    }
+    button:active:not(:disabled) { transform: scale(.98); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+    .btn-ready { background: var(--green); color: #fff; box-shadow: 0 6px 18px rgba(5,150,105,.25); }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-dark { background: var(--navy); color: #fff; width: 100%; margin-top: 14px; font-size: 14px; }
+    .btn-wa { background: #128c7e; color: #fff; width: 100%; margin-top: 12px; font-size: 14px; }
+
+    /* Consent */
+    .consent-box {
+      display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px;
+      border-radius: 13px; background: #f8fafc; border: 1px solid var(--line);
+      font-size: 11.5px; line-height: 1.5; color: #475569; cursor: pointer;
+    }
+    .consent-box input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--blue); flex: none; }
+
+    /* Summary Chip in Step 2 */
+    .user-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 12px;
+    }
+    .user-chip strong { display: block; color: var(--navy); font-size: 13px; }
+    .user-chip span { color: var(--muted); font-size: 11px; }
+    .link-btn {
+      background: transparent; color: var(--blue); padding: 6px 10px; min-height: 34px;
+      font-size: 12px; font-weight: 800; border-radius: 9px; border: 1px solid #bfdbfe;
+    }
+
+    /* Success Screen */
+    .success-badge {
+      width: 58px; height: 58px; border-radius: 18px; background: #d1fae5; color: var(--green);
+      display: grid; place-items: center; font-size: 28px; font-weight: 800; margin: 0 auto 14px;
+    }
+    .receipt {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 15px;
+      padding: 14px; margin: 16px 0; font-size: 12.5px;
+    }
+    .receipt-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #cbd5e1; }
+    .receipt-row:last-child { border-bottom: 0; }
+    .receipt-row span { color: var(--muted); }
+    .receipt-row strong { color: var(--navy); text-align: right; word-break: break-all; }
+
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 18px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img class="logo" src="./logoaimoy.png" alt="Logo AiMoy">
+        <div>
+          <div class="brand-tag">AiMoy Human Capital</div>
+          <h1>Pendaftaran Karyawan</h1>
+        </div>
+      </div>
+      <a class="back-link" href="./index.html">← Absensi</a>
+    </header>
+
+    <!-- STEPPER -->
+    <div class="stepper" aria-label="Tahapan pendaftaran">
+      <div class="step-item active" id="st-1"><div class="step-dot">1</div><div class="step-text">Data Diri</div></div>
+      <div class="step-item" id="st-2"><div class="step-dot">2</div><div class="step-text">Pindai Wajah</div></div>
+      <div class="step-item" id="st-3"><div class="step-dot">3</div><div class="step-text">Selesai</div></div>
+    </div>
+
+    <!-- TOP NOTIFICATION BANNER -->
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+    <!-- STEP 1: DATA DIRI -->
+    <section id="panel-step-1" class="card">
+      <h2 class="card-title">1. Lengkapi Data Karyawan</h2>
+      <p class="card-sub">Isi nama sesuai identitas dan pilih outlet penempatan Anda.</p>
+
+      <div class="field">
+        <label for="nama">Nama Lengkap Sesuai Identitas</label>
+        <input id="nama" type="text" autocomplete="name" minlength="3" maxlength="100" autocapitalize="characters" placeholder="Contoh: ANDI PRATAMA" required>
+        <div class="field-hint">Otomatis diubah ke huruf kapital dan spasi ganda dirapikan.</div>
+      </div>
+
+      <div class="field">
+        <label for="outlet">Outlet Penempatan</label>
+        <select id="outlet" required>
+          <option value="">Memuat daftar outlet...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="telepon">Nomor WhatsApp / Telepon <span style="font-weight:500;color:#64748b">(Opsional)</span></label>
+        <input id="telepon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xxxxxxxxxx">
+      </div>
+
+      <button type="button" id="btn-to-step-2" class="btn-primary" style="width:100%">Lanjut ke Pindai Wajah →</button>
+    </section>
+
+    <!-- STEP 2: PINDAI WAJAH & KONFIRMASI -->
+    <section id="panel-step-2" class="card hidden">
+      <div class="user-chip">
+        <div>
+          <strong id="chip-nama">-</strong>
+          <span id="chip-outlet">-</span>
+        </div>
+        <button type="button" id="btn-back-step-1" class="link-btn">Ubah Data</button>
+      </div>
+
+      <h2 class="card-title">2. Pindai Biometrik Wajah</h2>
+      <p class="card-sub">Posisikan wajah di dalam garis oval dengan pencahayaan terang.</p>
+
+      <div id="cam-stage" class="cam-stage">
+        <div id="flash-layer" class="flash-layer"></div>
+        <div id="cam-placeholder" class="cam-placeholder">
+          <div class="cam-spinner"></div>
+          <span id="cam-placeholder-text">Menyiapkan kamera dan model AI...</span>
+        </div>
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="snapshot"></canvas>
+
+        <div id="live-pill" class="live-pill">
+          <span class="live-dot"></span>
+          <span id="live-label">MENYIAPKAN KAMERA</span>
+        </div>
+
+        <svg class="guide-svg" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse id="oval-ring" class="oval-ring" cx="180" cy="230" rx="105" ry="142"
+            fill="rgba(15,23,42,0.12)" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="10 7" />
+        </svg>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-cam-retry" class="btn-secondary">Muat Ulang Kamera</button>
+        <button type="button" id="btn-capture" class="btn-primary" disabled>Ambil Wajah</button>
+      </div>
+
+      <label class="consent-box">
+        <input id="consent" type="checkbox">
+        <span>Saya menyatakan data yang diisi benar dan menyetujui penggunaan template biometrik wajah untuk verifikasi absensi AiMoy. Akun aktif setelah disetujui owner.</span>
+      </label>
+
+      <button type="button" id="btn-submit" class="btn-dark" disabled>Kirim Pendaftaran</button>
+    </section>
+
+    <!-- STEP 3: LAYAR SUKSES -->
+    <section id="panel-step-3" class="card hidden" style="text-align:center">
+      <div class="success-badge">✓</div>
+      <h2 class="card-title">Pendaftaran Berhasil Dikirim</h2>
+      <p class="card-sub" style="margin-bottom:0">Data wajah Anda telah masuk ke antrean persetujuan owner.</p>
+
+      <div class="receipt" style="text-align:left">
+        <div class="receipt-row"><span>Nama Lengkap</span><strong id="rec-nama">-</strong></div>
+        <div class="receipt-row"><span>Outlet</span><strong id="rec-outlet">-</strong></div>
+        <div class="receipt-row"><span>No. Referensi</span><strong id="rec-id">-</strong></div>
+        <div class="receipt-row"><span>Status</span><strong style="color:#d97706">Menunggu Persetujuan</strong></div>
+      </div>
+
+      <button type="button" id="btn-copy-ref" class="btn-secondary" style="width:100%">Salin Nomor Referensi</button>
+      <button type="button" id="btn-wa-forward" class="btn-wa">Kirim Notifikasi ke Grup WhatsApp</button>
+      <a href="./index.html" class="back-link" style="width:100%;justify-content:center;margin-top:12px;padding:13px">Kembali ke Layar Absensi</a>
+    </section>
+
+    <p class="footer-note">AiMoy Human Capital · Pendaftaran Mandiri Terverifikasi</p>
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycby1bFf9dO88Ouah2MGtnNjW6Tjx9jx2fXGNBzBVe6LyuBhrbDJiTYaqSJIZehvv_DrtFQ/exec';
+    const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
+    const $ = id => document.getElementById(id);
+
+    let stream = null;
+    let modelsReady = false;
+    let liveLoopTimer = null;
+    let isFrozen = false;
+    let facePositionReady = false;
+    let descriptor = null;
+    let duplicateCheckDone = false;
+    let duplicateBlocked = false;
+    let waShareMessage = '';
+    let lastRequestId = '';
+
+    function showBanner(msg, kind = 'info') {
+      const b = $('banner');
+      b.textContent = msg;
+      b.className = 'banner show ' + kind;
+    }
+    function hideBanner() { $('banner').className = 'banner'; }
+
+    function setStep(num) {
+      [1, 2, 3].forEach(i => {
+        $('panel-step-' + i).classList.toggle('hidden', i !== num);
+        const st = $('st-' + i);
+        st.classList.remove('active', 'done');
+        if (i < num) st.classList.add('done');
+        else if (i === num) st.classList.add('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function normalizeName(v) {
+      return String(v || '').normalize('NFKC').toLocaleUpperCase('id-ID').replace(/\s+/g, ' ').trim();
+    }
+
+    $('nama').addEventListener('input', () => {
+      const el = $('nama');
+      const pos = el.selectionStart;
+      const clean = el.value.toLocaleUpperCase('id-ID').replace(/\s{2,}/g, ' ').replace(/^\s+/, '');
+      if (clean !== el.value) {
+        el.value = clean;
+        try { el.setSelectionRange(pos, pos); } catch (_) {}
+      }
+    });
+    $('nama').addEventListener('blur', () => { $('nama').value = normalizeName($('nama').value); });
+
+    async function api(action, payload = {}) {
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, payload }) });
+      if (!res.ok) throw new Error('Server tidak merespons (' + res.status + ').');
+      return res.json();
+    }
+
+    async function loadOutlets() {
+      try {
+        const d = await api('registration_init');
+        if (d.status !== 'ready') throw new Error(d.message || 'Daftar outlet tidak tersedia.');
+        const list = d.outlets || [];
+        $('outlet').innerHTML = '<option value="">Pilih outlet penempatan...</option>' +
+          list.map(o => `<option value="${o.replace(/"/g, '&quot;')}">${o.replace(/</g, '&lt;')}</option>`).join('');
+        if (!list.length) showBanner('Belum ada outlet yang aktif. Hubungi admin.', 'err');
+      } catch (e) {
+        $('outlet').innerHTML = '<option value="">Gagal memuat outlet</option>';
+        showBanner(e.message, 'err');
+      }
+    }
+
+    // --- STEP 1 VALIDATION ---
+    $('btn-to-step-2').addEventListener('click', () => {
+      hideBanner();
+      const nama = normalizeName($('nama').value);
+      $('nama').value = nama;
+      const outlet = $('outlet').value;
+      const telp = $('telepon').value.trim();
+
+      if (nama.length < 3) return showBanner('Nama lengkap wajib diisi minimal 3 karakter.', 'err');
+      if (!outlet) return showBanner('Silakan pilih outlet penempatan terlebih dahulu.', 'err');
+      if (telp && !/^[+0-9() .-]{8,20}$/.test(telp)) return showBanner('Format nomor WhatsApp/telepon tidak valid.', 'err');
+
+      $('chip-nama').textContent = nama;
+      $('chip-outlet').textContent = outlet + (telp ? ' · ' + telp : '');
+      setStep(2);
+      if (!isFrozen) startCameraAndGuide();
+    });
+
+    $('btn-back-step-1').addEventListener('click', () => {
+      stopLiveGuide();
+      hideBanner();
+      setStep(1);
+    });
+
+    // --- CAMERA & LIVE FACE GUIDE ---
+    function setOvalState(state, text) {
+      const pill = $('live-pill');
+      const oval = $('oval-ring');
+      pill.className = 'live-pill ' + state;
+      $('live-label').textContent = text;
+
+      if (state === 'ready') {
+        oval.setAttribute('stroke', '#10b981');
+        oval.setAttribute('stroke-dasharray', 'none');
+      } else if (state === 'warn') {
+        oval.setAttribute('stroke', '#f59e0b');
+        oval.setAttribute('stroke-dasharray', '10 7');
+      } else if (state === 'bad') {
+        oval.setAttribute('stroke', '#f43f5e');
+        oval.setAttribute('stroke-dasharray', '10 7');
+      } else {
+        oval.setAttribute('stroke', '#94a3b8');
+        oval.setAttribute('stroke-dasharray', '10 7');
+      }
+    }
+
+    async function startCameraAndGuide() {
+      isFrozen = false;
+      descriptor = null;
+      duplicateCheckDone = false;
+      duplicateBlocked = false;
+      $('cam-stage').classList.remove('frozen');
+      $('btn-capture').disabled = true;
+      $('btn-capture').textContent = 'Ambil Wajah';
+      $('btn-capture').className = 'btn-primary';
+      updateSubmitState();
+
+      try {
+        if (!window.isSecureContext) throw new Error('Halaman harus diakses melalui HTTPS.');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Perangkat tidak mendukung akses kamera.');
+
+        if (!modelsReady) {
+          $('cam-placeholder').style.display = 'flex';
+          $('cam-placeholder-text').textContent = 'Mengunduh modul pengenalan wajah...';
+          setOvalState('', 'MEMUAT MODEL AI...');
+          await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+            faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+            faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+          ]);
+          modelsReady = true;
+        }
+
+        if (!stream || !stream.active) {
+          $('cam-placeholder').style.display = 'flex';
+          $('cam-placeholder-text').textContent = 'Meminta izin akses kamera depan...';
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          $('video').srcObject = stream;
+          await $('video').play();
+        }
+
+        $('cam-placeholder').style.display = 'none';
+        startLiveGuide();
+      } catch (e) {
+        $('cam-placeholder').style.display = 'flex';
+        $('cam-placeholder-text').textContent = 'Kamera tidak aktif.';
+        setOvalState('bad', 'KAMERA TERKENDALA');
+        const msg = e.name === 'NotAllowedError'
+          ? 'Izin kamera ditolak. Aktifkan izin kamera pada pengaturan browser lalu tekan Muat Ulang Kamera.'
+          : (e.message || 'Gagal membuka kamera.');
+        showBanner(msg, 'err');
+      }
+    }
+
+    function stopLiveGuide() {
+      if (liveLoopTimer) { clearTimeout(liveLoopTimer); liveLoopTimer = null; }
+    }
+
+    function startLiveGuide() {
+      stopLiveGuide();
+      const video = $('video');
+      const runCheck = async () => {
+        if (isFrozen || $('panel-step-2').classList.contains('hidden')) return;
+        if (video.readyState >= 2 && video.videoWidth > 0) {
+          try {
+            const dets = await faceapi.detectAllFaces(
+              video,
+              new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 })
+            );
+            if (dets.length === 0) {
+              facePositionReady = false;
+              setOvalState('', 'POSISIKAN WAJAH DI OVAL');
+            } else if (dets.length > 1) {
+              facePositionReady = false;
+              setOvalState('bad', 'TERDETEKSI LEBIH DARI 1 WAJAH');
+            } else {
+              const box = dets[0].box;
+              const ratioW = box.width / video.videoWidth;
+              const centerX = (box.x + box.width / 2) / video.videoWidth;
+              const centerY = (box.y + box.height / 2) / video.videoHeight;
+
+              if (ratioW < 0.24) {
+                facePositionReady = false;
+                setOvalState('warn', 'DEKATKAN WAJAH KE KAMERA');
+              } else if (ratioW > 0.72) {
+                facePositionReady = false;
+                setOvalState('warn', 'JAUHKAN SEDIKIT WAJAH ANDA');
+              } else if (Math.abs(centerX - 0.5) > 0.18 || Math.abs(centerY - 0.48) > 0.2) {
+                facePositionReady = false;
+                setOvalState('warn', 'GESER WAJAH KE TENGAH OVAL');
+              } else {
+                facePositionReady = true;
+                setOvalState('ready', 'POSISI PAS · SIAP DIPINDAI');
+              }
+            }
+            $('btn-capture').disabled = !facePositionReady;
+            $('btn-capture').className = facePositionReady ? 'btn-ready' : 'btn-primary';
+          } catch (_) {}
+        }
+        liveLoopTimer = setTimeout(runCheck, 360);
+      };
+      runCheck();
+    }
+
+    $('btn-cam-retry').addEventListener('click', () => {
+      hideBanner();
+      stopLiveGuide();
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      startCameraAndGuide();
+    });
+
+    // --- CAPTURE & FREEZE-FRAME ---
+    $('btn-capture').addEventListener('click', async () => {
+      if (isFrozen) {
+        hideBanner();
+        startCameraAndGuide();
+        return;
+      }
+      const video = $('video');
+      if (!stream || video.readyState < 2) return;
+
+      stopLiveGuide();
+      $('btn-capture').disabled = true;
+      $('btn-capture').textContent = 'Memindai...';
+
+      // Flash effect
+      const flash = $('flash-layer');
+      flash.style.opacity = '0.85';
+      setTimeout(() => { flash.style.opacity = '0'; }, 160);
+
+      try {
+        const dets = await faceapi.detectAllFaces(
+          video,
+          new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.55 })
+        ).withFaceLandmarks().withFaceDescriptor();
+
+        if (!dets.length) throw new Error('Wajah tidak tertangkap jelas. Silakan pindai ulang.');
+        if (dets.length > 1) throw new Error('Terdeteksi lebih dari satu wajah di layar. Pastikan hanya Anda.');
+
+        // Freeze snapshot to canvas
+        const snap = $('snapshot');
+        snap.width = video.videoWidth;
+        snap.height = video.videoHeight;
+        const ctx = snap.getContext('2d');
+        ctx.save();
+        ctx.translate(snap.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, snap.width, snap.height);
+        ctx.restore();
+
+        isFrozen = true;
+        $('cam-stage').classList.add('frozen');
+        descriptor = Array.from(dets[0].descriptor);
+
+        setOvalState('warn', 'MEMERIKSA DATABASE...');
+        showBanner('Memeriksa kecocokan wajah dengan database karyawan...', 'info');
+
+        const res = await api('employee_registration_check_face', { descriptor });
+        if (res.status !== 'success') throw new Error(res.message || 'Pemeriksaan wajah gagal.');
+
+        duplicateCheckDone = true;
+        duplicateBlocked = !!res.duplicate;
+
+        if (duplicateBlocked) {
+          setOvalState('bad', 'WAJAH SUDAH TERDAFTAR');
+          showBanner(res.message || 'Wajah terindikasi sudah terdaftar. Hubungi owner/admin.', 'err');
+        } else {
+          setOvalState('ready', 'WAJAH LOLOS PEMERIKSAAN');
+          showBanner('Pemeriksaan awal berhasil. Centang persetujuan lalu kirim pendaftaran.', 'ok');
+        }
+      } catch (e) {
+        isFrozen = false;
+        $('cam-stage').classList.remove('frozen');
+        descriptor = null;
+        duplicateCheckDone = false;
+        showBanner(e.message, 'err');
+        startLiveGuide();
+      } finally {
+        $('btn-capture').disabled = false;
+        $('btn-capture').textContent = isFrozen ? 'Pindai Ulang' : 'Ambil Wajah';
+        $('btn-capture').className = isFrozen ? 'btn-secondary' : 'btn-primary';
+        updateSubmitState();
+      }
+    });
+
+    function updateSubmitState() {
+      const ok = Boolean(
+        descriptor && descriptor.length === 128 &&
+        duplicateCheckDone && !duplicateBlocked &&
+        $('consent').checked
+      );
+      $('btn-submit').disabled = !ok;
+    }
+    $('consent').addEventListener('change', updateSubmitState);
+
+    // --- SUBMIT REGISTRATION ---
+    $('btn-submit').addEventListener('click', async () => {
+      updateSubmitState();
+      if ($('btn-submit').disabled) return;
+
+      const nama = normalizeName($('nama').value);
+      const outlet = $('outlet').value;
+      const telepon = $('telepon').value.trim();
+
+      $('btn-submit').disabled = true;
+      $('btn-submit').textContent = 'Mengirim Pendaftaran...';
+      hideBanner();
+
+      try {
+        const res = await api('employee_registration_submit', {
+          nama, role: 'Staff', outlet, telepon, descriptor, consent: true
+        });
+        if (res.status !== 'success') throw new Error(res.message || 'Pendaftaran gagal dikirim.');
+
+        lastRequestId = res.requestId || '-';
+        $('rec-nama').textContent = nama;
+        $('rec-outlet').textContent = outlet;
+        $('rec-id').textContent = lastRequestId;
+
+        waShareMessage =
+          `PENDAFTARAN KARYAWAN AIMOY\n` +
+          `Nama: ${nama}\n` +
+          `Outlet: ${outlet}\n` +
+          `Status: MENUNGGU PERSETUJUAN OWNER\n` +
+          `No. Referensi: ${lastRequestId}\n` +
+          `Mohon owner memeriksa dan menyetujui pendaftaran ini melalui dashboard AiMoy.`;
+
+        stopLiveGuide();
+        if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+        setStep(3);
+      } catch (e) {
+        showBanner(e.message, 'err');
+        $('btn-submit').disabled = false;
+        $('btn-submit').textContent = 'Kirim Pendaftaran';
+      }
+    });
+
+    $('btn-copy-ref').addEventListener('click', async () => {
+      if (!lastRequestId) return;
+      try {
+        await navigator.clipboard.writeText(lastRequestId);
+        showBanner('Nomor referensi berhasil disalin.', 'ok');
+      } catch (_) {
+        showBanner('Salin manual nomor referensi: ' + lastRequestId, 'info');
+      }
+    });
+
+    $('btn-wa-forward').addEventListener('click', () => {
+      if (!waShareMessage) return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(waShareMessage), '_blank', 'noopener,noreferrer');
+    });
+
+    window.addEventListener('beforeunload', () => {
+      stopLiveGuide();
+      if (stream) stream.getTracks().forEach(t => t.stop());
+    });
+
+    loadOutlets();
+  </script>
+</body>
+</html>
