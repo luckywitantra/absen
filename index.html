@@ -65,7 +65,6 @@
             .app-header { grid-column: 1 / -1; }
         }
 
-        /* Camera Box — proporsional di HP agar kontrol bawah langsung terlihat */
         .cam-box {
             position: relative;
             width: 100%;
@@ -99,7 +98,6 @@
         .status-search .scan-line { opacity: 1; }
         @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(150px); } }
 
-        /* Control Card */
         .control-card {
             background: linear-gradient(180deg, rgba(17, 28, 46, 0.97), rgba(12, 21, 36, 0.99));
             border: 1px solid var(--line);
@@ -130,7 +128,6 @@
         .glass-select:focus { border-color: #38bdf8; }
         .glass-select:disabled { opacity: 0.72; cursor: not-allowed; }
 
-        /* SweetAlert Dark Theme */
         div:where(.swal2-container) .swal2-popup {
             border-radius: 22px !important;
             border: 1px solid var(--line) !important;
@@ -147,7 +144,7 @@
     <div id="flash-overlay"></div>
 
     <div class="app-shell">
-        <!-- HEADER COMPACT ANTI-OVERFLOW -->
+        <!-- HEADER -->
         <header class="app-header flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5 min-w-0">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
@@ -184,7 +181,7 @@
                 <video id="video" autoplay muted playsinline></video>
                 <canvas id="overlay"></canvas>
 
-                <!-- TOP-DOCKED LIVENESS HUD (Tidak menutupi wajah & tidak terpotong di tepi layar) -->
+                <!-- TOP-DOCKED LIVENESS HUD -->
                 <div id="liveness-overlay" class="hidden absolute top-2.5 inset-x-2.5 z-30 flex-col pointer-events-none">
                     <div class="w-full rounded-2xl border border-sky-300/35 bg-slate-950/90 backdrop-blur-md shadow-xl p-2.5">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -212,7 +209,7 @@
                     <div class="h-1"></div>
                 </div>
 
-                <!-- Bottom Instruction Pill (Otomatis sembunyi saat Liveness aktif) -->
+                <!-- Bottom Instruction Pill -->
                 <div id="cam-instruction-wrap" class="absolute bottom-2.5 inset-x-2.5 z-40 flex justify-center pointer-events-none">
                     <div id="cam-instruction" class="bg-slate-950/85 backdrop-blur-md border border-sky-300/30 px-3.5 py-1.5 rounded-full text-slate-100 text-[10.5px] font-extrabold tracking-wide shadow-lg flex items-center gap-1.5 text-center max-w-full truncate">
                         <i class="fas fa-user-viewfinder text-sky-400"></i> ARAHKAN WAJAH KE BINGKAI
@@ -223,7 +220,6 @@
 
         <!-- CONTROL PANEL -->
         <section class="control-card">
-            <!-- Staff Identity Card -->
             <div class="flex items-center justify-between bg-slate-800/65 p-3 rounded-2xl border border-slate-700/70 gap-2 min-w-0">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div id="avatar-bg" class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shrink-0 text-base">
@@ -244,7 +240,6 @@
                 </div>
             </div>
 
-            <!-- Auto New Employee Prompt -->
             <div id="new-employee-card" class="hidden rounded-2xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 to-orange-500/10 p-3 flex items-center justify-between gap-2.5">
                 <div class="min-w-0">
                     <div class="text-xs font-black text-amber-300">Wajah Belum Terdaftar</div>
@@ -255,19 +250,16 @@
                 </a>
             </div>
 
-            <!-- Today Status Banner -->
             <div id="today-status-card" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200 flex items-center justify-between gap-2">
                 <span id="today-status-text" class="font-bold truncate"></span>
                 <span class="text-[9px] font-black uppercase bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-300 shrink-0">Aktif</span>
             </div>
 
-            <!-- Location Alert -->
             <div id="dist-alert" class="hidden bg-rose-500/15 border border-rose-500/35 text-rose-300 px-3 py-2 rounded-xl text-[11px] font-bold flex items-center gap-2">
                 <i class="fas fa-location-crosshairs animate-pulse shrink-0"></i>
                 <span id="dist-text" class="min-w-0">Mencari lokasi...</span>
             </div>
 
-            <!-- Outlet Selector -->
             <div class="relative">
                 <i class="fas fa-store absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                 <select id="sel-outlet" onchange="loadShiftDropdown()" class="glass-select">
@@ -276,7 +268,6 @@
                 <i id="outlet-chevron" class="fas fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
             </div>
 
-            <!-- Shift Pills -->
             <div>
                 <div id="shift-container" class="flex flex-nowrap gap-2 overflow-x-auto pb-0.5 snap-x hide-scroll"></div>
                 <input type="hidden" id="sel-shift" value="">
@@ -286,7 +277,6 @@
                 <input type="hidden" id="sel-shift-lembur" value="">
             </div>
 
-            <!-- Action Buttons -->
             <div class="grid grid-cols-2 gap-2.5 pt-0.5">
                 <button id="btn-in" type="button" onclick="kirimAbsen('Masuk')" disabled class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white py-3.5 rounded-xl font-black text-xs tracking-wider flex items-center justify-center gap-2 disabled:opacity-30 transition active:scale-95">
                     <i class="fas fa-right-to-bracket"></i> MASUK
@@ -296,7 +286,6 @@
                 </button>
             </div>
 
-            <!-- Personal Monthly Recap -->
             <section id="aimoy-monthly-recap" class="hidden rounded-2xl border border-sky-400/25 bg-slate-900/80 p-3" aria-live="polite">
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <div>
@@ -321,7 +310,6 @@
         </section>
     </div>
 
-    <!-- PWA Install Sheet -->
     <div id="pwa-install-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col justify-end">
         <div id="pwa-install-sheet" class="bg-slate-900 border-t border-sky-400/25 rounded-t-3xl p-6 pb-8 transform translate-y-full transition-transform duration-300">
             <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto mb-5"></div>
@@ -362,6 +350,28 @@
 
         const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
         const vibrate = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} };
+
+        function saveMasterCache(dataGAS) {
+            try {
+                const compact = {
+                    ...dataGAS,
+                    dataKaryawan: (dataGAS.dataKaryawan || []).map(k => ({
+                        ...k,
+                        descriptor: Array.isArray(k.descriptor) ? k.descriptor.map(v => Number(Number(v).toFixed(5))) : []
+                    }))
+                };
+                const serialized = JSON.stringify(compact);
+                localStorage.removeItem('aimoy_master_data');
+                localStorage.setItem('aimoy_master_data', serialized);
+                localStorage.setItem('aimoy_master_time', Date.now().toString());
+            } catch (e) {
+                try {
+                    localStorage.removeItem('aimoy_master_data');
+                    localStorage.removeItem('aimoy_master_time');
+                } catch (_) {}
+                console.warn('Cache localStorage dilewati karena kuota penuh:', e);
+            }
+        }
 
         function updateLiveClock() {
             const el = document.getElementById('live-clock');
@@ -543,8 +553,7 @@
                 const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'init' }) });
                 const fresh = await res.json();
                 if (fresh.status === 'ready') {
-                    localStorage.setItem('aimoy_master_data', JSON.stringify(fresh));
-                    localStorage.setItem('aimoy_master_time', Date.now().toString());
+                    saveMasterCache(fresh);
                     await applyMasterData(fresh);
                     Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `Data diperbarui (${gKaryawan.length} staf)`, showConfirmButton: false, timer: 2000 });
                 }
@@ -583,14 +592,18 @@
             try {
                 const cached = localStorage.getItem('aimoy_master_data');
                 const cacheTime = Number(localStorage.getItem('aimoy_master_time') || 0);
+                let parsedCache = null;
                 if (cached && (Date.now() - cacheTime) < 300000) {
-                    await applyMasterData(JSON.parse(cached));
+                    try { parsedCache = JSON.parse(cached); } catch (_) { localStorage.removeItem('aimoy_master_data'); }
+                }
+
+                if (parsedCache) {
+                    await applyMasterData(parsedCache);
                     fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'init' }) })
                         .then(r => r.json())
                         .then(fresh => {
                             if (fresh.status === 'ready') {
-                                localStorage.setItem('aimoy_master_data', JSON.stringify(fresh));
-                                localStorage.setItem('aimoy_master_time', Date.now().toString());
+                                saveMasterCache(fresh);
                                 applyMasterData(fresh);
                             }
                         }).catch(() => {});
@@ -598,8 +611,7 @@
                     const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'init' }) });
                     const dataGAS = await res.json();
                     if (dataGAS.status !== 'ready') throw new Error(dataGAS.message || 'API Error');
-                    localStorage.setItem('aimoy_master_data', JSON.stringify(dataGAS));
-                    localStorage.setItem('aimoy_master_time', Date.now().toString());
+                    saveMasterCache(dataGAS);
                     await applyMasterData(dataGAS);
                 }
 
@@ -1292,7 +1304,6 @@
             }
         }
 
-        // PWA Service Worker & Install
         let deferredPrompt;
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
